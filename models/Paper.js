@@ -25,6 +25,16 @@ const paperSchema = new mongoose.Schema({
         enum: ['Mid-Term', 'End-Term', 'Supplementary', 'Other'],
         default: 'End-Term'
     },
+    syllabusType: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+    paperType: {
+        type: String,
+        enum: ['Theory', 'Practical'],
+        default: 'Theory'
+    },
     paperFile: {
         type: String,
         required: [true, 'Paper file is required']

@@ -36,8 +36,14 @@ exports.getUniversity = async (req, res) => {
 // Create university (admin)
 exports.createUniversity = async (req, res) => {
     try {
-        const { name, location, description } = req.body;
-        const university = await University.create({ name, location, description });
+        const { name, location, description, syllabusTypes } = req.body;
+        let parsedSyllabusTypes = [];
+        if (typeof syllabusTypes === 'string') {
+            parsedSyllabusTypes = syllabusTypes.split(',').map(s => s.trim()).filter(Boolean);
+        } else if (Array.isArray(syllabusTypes)) {
+            parsedSyllabusTypes = syllabusTypes;
+        }
+        const university = await University.create({ name, location, description, syllabusTypes: parsedSyllabusTypes });
         res.status(201).json({ message: 'University created successfully', university });
     } catch (error) {
         if (error.code === 11000) {
@@ -50,7 +56,13 @@ exports.createUniversity = async (req, res) => {
 // Update university (admin)
 exports.updateUniversity = async (req, res) => {
     try {
-        const university = await University.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+        const updateData = { ...req.body };
+        if (req.body.syllabusTypes !== undefined) {
+            if (typeof req.body.syllabusTypes === 'string') {
+                updateData.syllabusTypes = req.body.syllabusTypes.split(',').map(s => s.trim()).filter(Boolean);
+            }
+        }
+        const university = await University.findByIdAndUpdate(req.params.id, updateData, { new: true, runValidators: true });
         if (!university) {
             return res.status(404).json({ message: 'University not found' });
         }

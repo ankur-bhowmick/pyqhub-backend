@@ -42,13 +42,15 @@ exports.createPaper = async (req, res) => {
         if (!req.file) {
             return res.status(400).json({ message: 'PDF file is required' });
         }
-        const { universityId, subject, year, semester, examType } = req.body;
+        const { universityId, subject, year, semester, examType, syllabusType, paperType } = req.body;
         const paper = await Paper.create({
             universityId,
             subject,
             year: parseInt(year),
             semester,
             examType,
+            syllabusType,
+            paperType,
             paperFile: req.file.filename,
             originalName: req.file.originalname
         });
@@ -82,6 +84,8 @@ exports.updatePaper = async (req, res) => {
         if (req.body.year) updateData.year = parseInt(req.body.year);
         if (req.body.semester !== undefined) updateData.semester = req.body.semester;
         if (req.body.examType) updateData.examType = req.body.examType;
+        if (req.body.syllabusType !== undefined) updateData.syllabusType = req.body.syllabusType;
+        if (req.body.paperType) updateData.paperType = req.body.paperType;
 
         if (req.file) {
             // Safely delete old file

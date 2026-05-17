@@ -16,6 +16,10 @@ const universitySchema = new mongoose.Schema({
         type: String,
         trim: true,
         default: ''
+    },
+    syllabusTypes: {
+        type: [String],
+        default: []
     }
 }, { timestamps: true });
 

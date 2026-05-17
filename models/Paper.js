@@ -35,6 +35,11 @@ const paperSchema = new mongoose.Schema({
         enum: ['Theory', 'Practical'],
         default: 'Theory'
     },
+    paperCategory: {
+        type: String,
+        enum: ['Major', 'Minor', 'SEC', 'MDC', 'VAC', 'Language Paper', 'Other', ''],
+        default: ''
+    },
     paperFile: {
         type: String,
         required: [true, 'Paper file is required']
